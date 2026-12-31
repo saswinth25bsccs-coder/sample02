@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Sparsh – Touch Graphs
 
 **Sparsh – Touch Graphs** is an accessible web application designed to help blind and visually impaired students understand mathematical graphs and charts through real-time **sound (sonification)** and **speech (Text-to-Speech)**.
@@ -78,3 +79,6 @@ Build the production bundle:
 npm run build
 ```
 The static output in `dist/` can be deployed to any static host (e.g., Vercel, Netlify, Cloudflare Pages, or GitHub Pages).
+=======
+# sample02
+>>>>>>> e3370a87b6f5bda4a7d9dde7db89eedb0be9a534
