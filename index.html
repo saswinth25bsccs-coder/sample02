@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sparsh - Touch Graphs</title>
+  </head>
+  <body>
+    <a href="#graph-explorer" class="skip-link">Skip to interactive graph</a>
+    <div id="app">
+      <header class="app-header">
+        <div class="brand-row">
+          <div>
+            <h1>Sparsh - Touch Graphs</h1>
+            <p class="subtitle">Turning visual charts into sound and speech for blind students</p>
+          </div>
+          <div class="header-actions">
+            <button
+              id="btn-mobile-menu"
+              type="button"
+              class="mobile-menu-btn"
+              aria-expanded="false"
+              aria-controls="main-nav"
+              aria-label="Toggle navigation menu"
+            >
+              Menu
+            </button>
+            <button id="btn-theme-toggle" type="button" aria-pressed="false">
+              Theme: Dark
+            </button>
+          </div>
+        </div>
+        <nav id="main-nav" class="main-nav" aria-label="Primary Navigation">
+          <a href="/" data-navigo class="nav-link">Home</a>
+          <a href="/dashboard" data-navigo class="nav-link">Dashboard</a>
+          <a href="/graph-analysis" data-navigo class="nav-link">Graph Analysis</a>
+          <a href="/help" data-navigo class="nav-link">Help</a>
+          <a href="/about" data-navigo class="nav-link">About</a>
+        </nav>
+      </header>
+
+      <main class="app-main">
+        <!-- Hero Section -->
+        <section data-page="home" class="hero" aria-labelledby="hero-heading">
+          <h2 id="hero-heading">Feel and Hear Every Curve</h2>
+          <p class="hero-lead">
+            Sparsh converts mathematical graphs into real-time musical pitch and spoken coordinates,
+            empowering blind and visually impaired students to explore data independently.
+          </p>
+          <div class="hero-actions">
+            <button id="btn-get-started" type="button" class="btn-primary">
+              Get Started
+            </button>
+          </div>
+        </section>
+
+        <!-- Project Benefits -->
+        <section class="info-section" aria-labelledby="benefits-heading">
+          <h2 id="benefits-heading">Why Sparsh?</h2>
+          <div class="card-grid">
+            <article class="info-card">
+              <h3>Independent Learning</h3>
+              <p>Explore functions and trends without waiting for tactile printouts or sighted assistance.</p>
+            </article>
+            <article class="info-card">
+              <h3>Instant Audio Feedback</h3>
+              <p>Hear rising and falling values through smooth musical frequencies as you move across the graph.</p>
+            </article>
+            <article class="info-card">
+              <h3>Inclusive by Design</h3>
+              <p>Built with screen readers, keyboard navigation, and high-contrast themes at its core.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Features -->
+        <section class="info-section" aria-labelledby="features-heading">
+          <h2 id="features-heading">Key Features</h2>
+          <ul class="feature-list">
+            <li><strong>Touch &amp; Pointer Sonification:</strong> Drag across any curve to hear Y-values mapped to pitch.</li>
+            <li><strong>Spoken Coordinates:</strong> Web Speech API announces exact <code>(x, y)</code> points and graph summaries.</li>
+            <li><strong>Keyboard Exploration:</strong> Use Left and Right arrow keys to step through points precisely.</li>
+            <li><strong>Light &amp; Dark High-Contrast Themes:</strong> Switch themes anytime with full ARIA support.</li>
+          </ul>
+        </section>
+
+        <!-- How It Works -->
+        <section class="info-section" aria-labelledby="how-heading">
+          <h2 id="how-heading">How It Works</h2>
+          <ol class="steps-list">
+            <li><strong>Select a Graph:</strong> Choose a mathematical function such as Linear, Parabola, or Sine Wave.</li>
+            <li><strong>Explore by Touch or Keys:</strong> Touch and drag on the canvas, or focus it and press Left/Right arrows.</li>
+            <li><strong>Listen &amp; Understand:</strong> Higher pitch means a higher Y-value; speech reads out the exact coordinates.</li>
+          </ol>
+        </section>
+
+        <!-- Accessibility Information -->
+        <section class="info-section" aria-labelledby="a11y-heading">
+          <h2 id="a11y-heading">Accessibility Information</h2>
+          <p>
+            Sparsh supports screen readers using <code>aria-live="polite"</code> coordinate announcements,
+            44px+ touch targets, visible 3px focus rings, and full keyboard navigation.
+            Press <kbd>Tab</kbd> to move between controls and <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd>
+            when the graph canvas is focused.
+          </p>
+        </section>
+
+        <!-- Interactive Graph Explorer -->
+        <section id="graph-explorer" data-page="graph-analysis" class="explorer-section" aria-labelledby="explorer-heading">
+          <h2 id="explorer-heading">Interactive Graph Explorer</h2>
+          <section class="controls" aria-label="Graph Controls">
+            <div class="control-group">
+              <label for="preset-select">Select Graph:</label>
+              <select id="preset-select" aria-label="Select a mathematical graph"></select>
+            </div>
+
+            <div class="control-actions">
+              <button id="btn-audio-toggle" type="button" aria-pressed="true">
+                Sound: On
+              </button>
+              <button id="btn-speech-toggle" type="button" aria-pressed="true">
+                Speech: On
+              </button>
+              <button id="btn-describe" type="button">
+                Describe Graph
+              </button>
+              <button id="btn-explain-trends" type="button">
+                Explain Trends
+              </button>
+            </div>
+          </section>
+
+          <div class="canvas-section">
+            <canvas
+              id="graph-canvas"
+              tabindex="0"
+              role="application"
+              aria-label="Interactive touch graph. Touch and drag or use Left and Right arrow keys to explore points."
+            ></canvas>
+            <div id="live-readout" class="live-readout" aria-live="polite">
+              Touch or use arrow keys to explore the graph.
+            </div>
+            <div id="trend-explanation" class="status-message" aria-live="polite"></div>
+          </div>
+
+          <section id="audio-player" class="controls" aria-label="Audio Player Controls" tabindex="0">
+            <div id="player-current-point" class="status-message" aria-live="polite">
+              Point 1 of 11
+            </div>
+            <div class="control-actions">
+              <button id="btn-player-play" type="button" class="btn-primary">Play</button>
+              <button id="btn-player-pause" type="button">Pause</button>
+              <button id="btn-player-resume" type="button">Resume</button>
+              <button id="btn-player-replay" type="button">Replay</button>
+              <button id="btn-player-stop" type="button">Stop</button>
+              <button id="btn-player-prev" type="button">Previous Point</button>
+              <button id="btn-player-next" type="button">Next Point</button>
+            </div>
+          </section>
+        </section>
+
+        <!-- Student Dashboard -->
+        <section id="dashboard" data-page="dashboard" class="dashboard-section" aria-labelledby="dashboard-heading">
+          <h2 id="dashboard-heading">Student Dashboard</h2>
+
+          <div class="dashboard-tabs" role="tablist" aria-label="Dashboard Sections">
+            <button type="button" role="tab" id="tab-upload" aria-selected="true" aria-controls="panel-upload">
+              Upload Graph
+            </button>
+            <button type="button" role="tab" id="tab-manual" aria-selected="false" aria-controls="panel-manual">
+              Enter Data Manually
+            </button>
+            <button type="button" role="tab" id="tab-recent" aria-selected="false" aria-controls="panel-recent">
+              Recent Analyses
+            </button>
+            <button type="button" role="tab" id="tab-audio" aria-selected="false" aria-controls="panel-audio">
+              Audio Controls
+            </button>
+            <button type="button" role="tab" id="tab-help" aria-selected="false" aria-controls="panel-help">
+              Help
+            </button>
+          </div>
+
+          <!-- Upload Graph Panel -->
+          <div id="panel-upload" class="dashboard-panel" role="tabpanel" aria-labelledby="tab-upload">
+            <h3>Upload Graph (JPG, PNG, PDF)</h3>
+            <p>Drag and drop a graph file or choose one from your device.</p>
+
+            <div class="form-field">
+              <label for="graph-type-select">Graph Type (Auto-Detect or Manual):</label>
+              <select id="graph-type-select" aria-label="Select graph type or auto-detect">
+                <option value="auto">Auto-Detect</option>
+                <option value="bar">Bar Graph</option>
+                <option value="line">Line Graph</option>
+                <option value="pie">Pie Chart</option>
+                <option value="coordinate">Coordinate Graph</option>
+                <option value="math-diagram">Mathematical Diagram</option>
+              </select>
+            </div>
+
+            <div
+              id="ocr-dropzone"
+              class="dropzone"
+              tabindex="0"
+              role="button"
+              aria-label="Upload graph file. Drop JPG, PNG, or PDF here, or press Enter to browse."
+            >
+              <p id="dropzone-label">Drop JPG, PNG, or PDF here, or click to select a file</p>
+              <input
+                id="ocr-file-input"
+                type="file"
+                accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
+                hidden
+              />
+            </div>
+
+            <div id="upload-preview-container" class="preview-container" hidden>
+              <img id="upload-image-preview" class="image-preview" alt="Uploaded graph preview" hidden />
+              <div id="upload-pdf-preview" class="pdf-preview" hidden></div>
+              <div class="preview-actions">
+                <button id="btn-run-ocr" type="button" class="btn-primary">Analyze File</button>
+                <button id="btn-remove-file" type="button">Remove / Replace</button>
+              </div>
+            </div>
+
+            <progress id="ocr-progress" class="upload-progress" max="100" value="0" hidden></progress>
+            <div id="ocr-status" class="status-message" aria-live="polite"></div>
+            <div id="ocr-error" class="error-message" role="alert" hidden></div>
+
+            <div id="ocr-review-container" class="preview-container" hidden>
+              <h4>Review &amp; Correct Extracted Text</h4>
+              <div id="ocr-uncertain-alert" class="error-message" role="status" hidden></div>
+              <div class="form-field">
+                <label for="ocr-title-input">Graph Title:</label>
+                <input id="ocr-title-input" type="text" />
+              </div>
+              <div class="form-field">
+                <label for="ocr-axes-input">Axes &amp; Labels:</label>
+                <input id="ocr-axes-input" type="text" />
+              </div>
+              <div class="form-field">
+                <label for="ocr-legends-input">Legends:</label>
+                <input id="ocr-legends-input" type="text" />
+              </div>
+              <div class="form-field">
+                <label for="ocr-numbers-input">Numerical Values:</label>
+                <input id="ocr-numbers-input" type="text" />
+              </div>
+              <button id="btn-apply-ocr" type="button" class="btn-primary">Confirm Corrections</button>
+            </div>
+          </div>
+
+          <!-- Enter Data Manually Panel -->
+          <div id="panel-manual" class="dashboard-panel" role="tabpanel" aria-labelledby="tab-manual" hidden>
+            <h3>Enter Data Manually</h3>
+            <form id="manual-data-form" novalidate>
+              <div class="form-field">
+                <label for="manual-graph-name">Graph Name:</label>
+                <input id="manual-graph-name" type="text" placeholder="e.g., Temperature Trend" />
+              </div>
+              <div class="form-field">
+                <label for="manual-units-input">Units (optional):</label>
+                <input id="manual-units-input" type="text" placeholder="e.g., °C, %, kg" />
+              </div>
+
+              <fieldset class="manual-rows-fieldset">
+                <legend>Graph Categories &amp; Numerical Values</legend>
+                <div id="manual-rows-container" class="manual-rows-container"></div>
+                <button id="btn-add-row" type="button">+ Add Category / Value</button>
+              </fieldset>
+
+              <button type="submit" class="btn-primary">Plot &amp; Save Graph</button>
+              <div id="manual-error" class="error-message" role="alert" hidden></div>
+            </form>
+          </div>
+
+          <!-- Recent Analyses Panel -->
+          <div id="panel-recent" class="dashboard-panel" role="tabpanel" aria-labelledby="tab-recent" hidden>
+            <h3>Recent Analyses</h3>
+            <p class="subtitle">
+              Saved locally in your browser (<code>localStorage</code>) on this device. No data is uploaded to external servers.
+            </p>
+            <ul id="recent-analyses-list" class="recent-list"></ul>
+          </div>
+
+          <!-- Audio Controls Panel -->
+          <div id="panel-audio" class="dashboard-panel" role="tabpanel" aria-labelledby="tab-audio" hidden>
+            <h3>Audio &amp; Speech Controls</h3>
+            <div class="control-actions" style="margin-bottom: 1rem;">
+              <button id="dash-audio-toggle" type="button" aria-pressed="true">Sonifier: On</button>
+              <button id="dash-speech-toggle" type="button" aria-pressed="true">Speech Feedback: On</button>
+            </div>
+            <div class="form-field">
+              <label for="audio-volume-slider">Volume: <span id="audio-volume-value">50%</span></label>
+              <input id="audio-volume-slider" type="range" min="0" max="100" value="50" />
+            </div>
+            <div class="form-field">
+              <label for="audio-speed-slider">Playback Speed: <span id="audio-speed-value">1.0x</span></label>
+              <input id="audio-speed-slider" type="range" min="0.5" max="2" step="0.25" value="1" />
+            </div>
+            <hr />
+            <h4>Speech Controls</h4>
+            <div class="control-actions" style="margin-bottom: 0.75rem;">
+              <button id="btn-speech-pause" type="button">Pause Speech</button>
+              <button id="btn-speech-resume" type="button">Resume Speech</button>
+              <button id="btn-speech-stop" type="button">Stop Speech</button>
+            </div>
+            <div class="form-field">
+              <label for="speech-rate-slider">Speech Rate: <span id="speech-rate-value">1.1x</span></label>
+              <input id="speech-rate-slider" type="range" min="0.5" max="2" step="0.1" value="1.1" />
+            </div>
+            <div class="form-field">
+              <label for="speech-voice-select">Speech Voice:</label>
+              <select id="speech-voice-select" aria-label="Select speech voice">
+                <option value="">Default Voice</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Help Panel -->
+          <div id="panel-help" class="dashboard-panel" role="tabpanel" aria-labelledby="tab-help" hidden>
+            <h3>Help &amp; Shortcuts</h3>
+            <ul class="feature-list">
+              <li><strong>Touch/Mouse:</strong> Touch and drag across the graph canvas to hear pitch changes.</li>
+              <li><strong>Keyboard:</strong> Focus the graph canvas and press <kbd>ArrowLeft</kbd> or <kbd>ArrowRight</kbd>.</li>
+              <li><strong>Manual Data:</strong> Enter coordinates like <code>0,0; 1,3; 2,1</code> to plot custom curves.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Dedicated Help Page -->
+        <section data-page="help" class="info-section" aria-labelledby="help-page-heading" hidden>
+          <h2 id="help-page-heading">Help &amp; Keyboard Guide</h2>
+          <ul class="feature-list">
+            <li><strong>Navigation:</strong> Use <kbd>Tab</kbd> to move between links and <kbd>Enter</kbd> to open a page.</li>
+            <li><strong>Graph Exploration:</strong> Focus the canvas and use <kbd>ArrowLeft</kbd> / <kbd>ArrowRight</kbd> or touch and drag.</li>
+            <li><strong>Audio &amp; Speech:</strong> Toggle Sound or Speech anytime from the Graph Analysis controls.</li>
+          </ul>
+        </section>
+
+        <!-- About Page -->
+        <section data-page="about" class="info-section" aria-labelledby="about-page-heading" hidden>
+          <h2 id="about-page-heading">About Sparsh - Touch Graphs</h2>
+          <p>
+            Sparsh is an assistive educational web application built to help blind and visually impaired
+            students understand mathematical graphs through real-time Web Audio sonification and Web Speech
+            coordinate announcements.
+          </p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
